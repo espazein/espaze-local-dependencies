@@ -1,5 +1,5 @@
 # Elasticsearch Docker image for local development
-FROM docker.elastic.co/elasticsearch/elasticsearch:9.3.0
+FROM docker.elastic.co/elasticsearch/elasticsearch:9.2.4-arm64
 
 # Single-node setup (no cluster discovery needed for dev)
 ENV discovery.type=single-node
