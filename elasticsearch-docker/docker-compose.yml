@@ -17,6 +17,12 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+    networks:
+      - espaze-network
 
 volumes:
   elasticsearch-data:
+
+networks:
+  espaze-network:
+    external: true

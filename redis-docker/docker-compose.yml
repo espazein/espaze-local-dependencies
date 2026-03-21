@@ -12,6 +12,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - espaze-network
 
 volumes:
   redis-data:
+
+networks:
+  espaze-network:
+    external: true
+
