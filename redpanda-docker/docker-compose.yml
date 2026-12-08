@@ -1,0 +1,37 @@
+# Local Kafka API broker (Redpanda). Services on espaze-network reach it at
+# redpanda:9092; tools on the host (rpk, Kafka UIs) use localhost:19092.
+services:
+  redpanda:
+    image: docker.io/redpandadata/redpanda:v24.3.1
+    container_name: redpanda
+    command:
+      - redpanda
+      - start
+      - --mode
+      - dev-container          # single node, relaxed fsync, topics auto-create
+      - --smp
+      - "1"
+      - --overprovisioned
+      - --kafka-addr
+      - INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:19092
+      - --advertise-kafka-addr
+      - INTERNAL://redpanda:9092,EXTERNAL://localhost:19092
+    ports:
+      - "19092:19092"   # Kafka API for the host
+      - "9644:9644"     # admin API
+    volumes:
+      - redpanda-data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - espaze-network
+
+volumes:
+  redpanda-data:
+
+networks:
+  espaze-network:
+    external: true
